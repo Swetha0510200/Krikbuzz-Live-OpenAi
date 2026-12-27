@@ -1,4 +1,4 @@
-Deployed Link : https://krikbuzz-live-openai-1.onrender.com
+Deployed Link :  https://krikbuzz-live-openai-1.onrender.com
 
 # Krikbuzz Live 🏏
 

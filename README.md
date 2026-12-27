@@ -30,7 +30,7 @@ Deployed Link : https://krikbuzz-live-openai-1.onrender.com
 Use these credentials to access the Admin Dashboard:
 
 - **Email:** admin@gmail.com
-- **Password:** Admin123@
+- **Password:** Admin@123
 
 *Demo credentials are provided for project evaluation only.*
 

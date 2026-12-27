@@ -1,0 +1,84 @@
+server:
+  port: ${SERVER_PORT:8080}
+
+spring:
+  application:
+    name: krikbuzz-live-backend
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/krikbuzz_live?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC&createDatabaseIfNotExist=true}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 5
+      connection-timeout: 15000
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+        format_sql: false
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+    locations: classpath:db/migration
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: never
+
+krikbuzz:
+  jwt:
+    # Must be provided via JWT_SECRET env var (>= 32 bytes). Never use a hardcoded secret in production.
+    secret: ${JWT_SECRET:}
+    expiration-ms: ${JWT_EXPIRATION_MS:86400000}
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173,http://127.0.0.1:5173}
+  ws:
+    # Keep true when external WS test harnesses connect without an Origin header; set false for strict browser-only deploys.
+    allow-any-origin: ${WS_ALLOW_ANY_ORIGIN:true}
+  simulator:
+    enabled: ${SIMULATOR_ENABLED:true}
+    auto-resume-on-startup: ${SIMULATOR_AUTO_RESUME_ON_STARTUP:true}
+    interval-ms: ${SIMULATOR_INTERVAL_MS:2500}
+    demo-match-id: ${SIMULATOR_DEMO_MATCH_ID:demo}
+    cooldown-ticks: 3
+  chat:
+    rate-limit-max: 5
+    rate-limit-window-seconds: 10
+  seed:
+    admin-email: ${ADMIN_EMAIL:}
+    admin-name: ${ADMIN_NAME:Krikbuzz Admin}
+    admin-password: ${ADMIN_PASSWORD:}
+    demo-fan-email: ${DEMO_FAN_EMAIL:}
+    demo-fan-name: ${DEMO_FAN_NAME:Demo Fan}
+    demo-fan-password: ${DEMO_FAN_PASSWORD:}
+  ai:
+    provider: ${AI_PROVIDER:groq}
+    api-key: ${AI_API_KEY:}
+    model: ${AI_MODEL:llama-3.3-70b-versatile}
+    base-url: ${AI_BASE_URL:}
+    timeout-ms: ${AI_TIMEOUT_MS:8000}
+  redis:
+    enabled: ${REDIS_ENABLED:false}
+    host: ${REDIS_HOST:localhost}
+    port: ${REDIS_PORT:6379}
+    password: ${REDIS_PASSWORD:}
+    channel: ${REDIS_CHANNEL:krikbuzz:match:events}
+
+logging:
+  level:
+    com.krikbuzz.live: INFO
+    org.flywaydb: INFO

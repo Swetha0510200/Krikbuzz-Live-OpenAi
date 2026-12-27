@@ -1,3 +1,5 @@
+Deployed Link : https://krikbuzz-live-openai.onrender.com
+
 # Krikbuzz Live 🏏
 
 **Krikbuzz Live** is a real-time cricket platform that provides live match scores, ball-by-ball updates, match analytics, predictions, and fan interaction.

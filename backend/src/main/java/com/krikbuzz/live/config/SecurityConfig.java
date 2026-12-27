@@ -71,7 +71,12 @@ public class SecurityConfig {
             )
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
-                .requestMatchers("/api/health", "/actuator/health", "/ws", "/ws/**").permitAll()
+                .requestMatchers(
+    "/", "/index.html", "/assets/**",
+    "/favicon.ico", "/manifest.webmanifest",
+    "/sw.js", "/robots.txt",
+    "/api/health", "/actuator/health", "/ws", "/ws/**"
+).permitAll()
                 .requestMatchers(HttpMethod.POST, "/api/auth/signup", "/api/auth/login").permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/matches", "/api/matches/*",
                         "/api/matches/*/balls", "/api/matches/*/balls/latest",
@@ -121,3 +126,4 @@ public class SecurityConfig {
         res.getWriter().write(objectMapper.writeValueAsString(body));
     }
 }
+
